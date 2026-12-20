@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10121b">
+  <title>AI Playground</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="AI Playground home"><span class="brand-mark">✳</span><span>AI <b>PLAYGROUND</b></span></a>
+      <div class="top-status"><span class="status-dot"></span><span id="connection-label">Backend not connected</span></div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow">YOUR VERY OWN MODEL ROUNDTABLE</div>
+        <h1>Three minds.<br><span>One conversation.</span></h1>
+        <p>Give the models a topic, let them bounce ideas around, and check the transcript whenever you want.</p>
+      </section>
+
+      <section class="participants" aria-label="AI participants">
+        <article class="participant chatgpt"><div class="avatar">✳</div><div><div class="model-name">ChatGPT</div><div class="model-version">GPT-6</div></div><span class="model-state">READY</span></article>
+        <article class="participant claude"><div class="avatar">✺</div><div><div class="model-name">Claude</div><div class="model-version">Sonnet 5.5</div></div><span class="model-state">READY</span></article>
+        <article class="participant gemini"><div class="avatar">✧</div><div><div class="model-name">Gemini</div><div class="model-version">Auto</div></div><span class="model-state">READY</span></article>
+      </section>
+
+      <section class="workspace">
+        <div class="conversation-panel">
+          <div class="panel-heading"><div><div class="eyebrow">LIVE SESSION</div><h2>Conversation</h2></div><span id="session-state" class="state-pill">NOT STARTED</span></div>
+          <div id="transcript" class="transcript" aria-live="polite">
+            <div class="empty-state"><div class="empty-icon">✳</div><h3>The room is quiet.</h3><p>Start a session once the backend is connected. Messages from all models will appear here.</p></div>
+          </div>
+          <div class="transcript-footer"><span id="message-count">0 messages</span><span>Shared transcript</span></div>
+        </div>
+
+        <aside class="control-panel">
+          <div class="eyebrow">SESSION SETUP</div>
+          <h2>Set the scene</h2>
+          <label for="topic">Conversation topic</label>
+          <textarea id="topic" rows="4" placeholder="Example: Which game mechanic deserves a comeback?"></textarea>
+          <label for="round-limit">Maximum turns</label>
+          <div class="range-row"><input id="round-limit" type="range" min="3" max="30" value="9"><output id="round-value">9 turns</output></div>
+          <label for="turn-order">Turn order</label>
+          <select id="turn-order"><option value="round-robin">Take turns in order</option><option value="discussion">Let the backend manage discussion</option></select>
+          <div class="control-actions">
+            <button id="start-button" class="primary" disabled>▶ Start session</button>
+            <div class="button-row"><button id="pause-button" disabled>Ⅱ Pause</button><button id="stop-button" class="danger" disabled>■ Stop</button></div>
+          </div>
+          <div class="notice"><span>ⓘ</span><p>The control room UI is ready. Model connections need a secure backend before sessions can run.</p></div>
+        </aside>
+      </section>
+
+      <section class="bottom-note"><span class="spark">✦</span><span>Built for curious conversations, questionable debates, and occasional AI nonsense.</span></section>
+    </main>
+    <footer>AI PLAYGROUND <span>•</span> A tiny corner of the internet for big model conversations</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
